@@ -115,9 +115,10 @@ export default class Jsnview {
             }
 
             if (isComplex) {
+                const isArrayValue = Array.isArray(value);
                 const bracketStart = document.createElement('span');
                 bracketStart.className = 'text-gray-600';
-                bracketStart.textContent = isArray ? '[' : '{';
+                bracketStart.textContent = isArrayValue ? '[' : '{';
                 item.appendChild(bracketStart);
 
                 if (this.config.showLen) {
@@ -133,7 +134,7 @@ export default class Jsnview {
 
                 const bracketEnd = document.createElement('span');
                 bracketEnd.className = 'text-gray-600';
-                bracketEnd.textContent = isArray ? ']' : '}';
+                bracketEnd.textContent = isArrayValue ? ']' : '}';
                 item.appendChild(bracketEnd);
             } else {
                 const valueNode = document.createElement('span');
